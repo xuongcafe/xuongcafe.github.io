@@ -197,7 +197,7 @@ const buildRunamTicketPrintPage=(ticket,showInPrint,esc,mobilePrint,printSetting
     .runam-interface2 .runam-company-header{justify-content:flex-start!important;width:58%!important;min-height:22mm;margin:0 0 5mm!important}
     .runam-interface2 .runam-company-header>div:last-child{text-align:left!important}
     .runam-interface2 .runam-interface2-title{position:absolute!important;top:6mm;right:6mm;width:40%;text-align:right!important;line-height:1.2;border:0!important;padding:0!important;margin:0!important}
-    .runam-interface2 .runam-info-row{display:grid!important;grid-template-columns:36% minmax(0,1fr)!important;gap:3mm!important;margin-bottom:5mm!important}
+    .runam-interface2 .runam-info-row{display:grid!important;grid-template-columns:36% minmax(0,1fr)!important;gap:3mm!important;margin-bottom:7px!important}
     .batch-card.runam-interface2 .runam-info-row>div{background:${theme.boxBg||theme.beige||"#FFFFFF"}!important;border:0!important;border-radius:10px!important;padding:4mm!important}
     .runam-interface2 table thead th:first-child{border-radius:8px 0 0 0}
     .runam-interface2 table thead th:last-child{border-radius:0 8px 0 0}
