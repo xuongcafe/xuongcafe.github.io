@@ -1,8 +1,16 @@
 {
   "app": "RUNAM PWA",
-  "current": "v2026.12.14.07",
-  "updatedAt": "2026-12-14",
+  "current": "v2026.12.15.08",
+  "updatedAt": "2026-12-15",
   "releases": [
+    {
+      "version": "v2026.12.15.08",
+      "date": "15/12/2026",
+      "notes": [
+        "Bỏ chữ QR OFFLINE/QR ONLINE bên dưới mã QR trong cả hai giao diện phiếu in; giữ nguyên mã QR và cơ chế đồng bộ.",
+        "Đổi mã cache Service Worker để thiết bị tải app.js mới."
+      ]
+    },
     {
       "version": "v2026.12.14.07",
       "date": "14/12/2026",
