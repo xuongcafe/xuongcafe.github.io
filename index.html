@@ -26,32 +26,7 @@
     const desktopLocalMode = new URLSearchParams(location.search).get("local") === "1";
     if (!desktopLocalMode && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
       let runamWaitingWorker = null;
-      function runamShowUpdateNotice() {
-        const show = () => {
-          if (!document.body || document.getElementById("runam-update-notice")) return;
-          const notice = document.createElement("div");
-          notice.id = "runam-update-notice";
-          notice.style.cssText = "position:fixed;z-index:100001;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);padding:13px 14px;border-radius:14px;background:#183b53;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.28);display:flex;align-items:center;gap:10px;font:600 13px/1.4 system-ui,sans-serif;";
-          const message = document.createElement("div");
-          message.textContent = "Có phiên bản RUNAM PWA mới. Chạm Cập nhật để xem và chuyển sang phiên bản mới.";
-          message.style.flex = "1";
-          const update = document.createElement("button");
-          update.type = "button";
-          update.textContent = "Cập nhật";
-          update.style.cssText = "flex:0 0 auto;padding:9px 11px;border:0;border-radius:9px;background:#fff;color:#183b53;font-weight:800;font-size:12px;";
-          update.addEventListener("click", () => { notice.remove(); window.dispatchEvent(new Event("runam-update-accepted")); });
-          const close = document.createElement("button");
-          close.type = "button";
-          close.textContent = "×";
-          close.setAttribute("aria-label", "Đóng thông báo cập nhật");
-          close.style.cssText = "flex:0 0 auto;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;";
-          close.addEventListener("click", () => notice.remove());
-          notice.append(message, update, close);
-          document.body.appendChild(notice);
-        };
-        if (document.body) show();
-        else document.addEventListener("DOMContentLoaded", show, { once: true });
-      }
+      function runamShowUpdateNotice() { /* Đã tắt khung thông báo cập nhật nổi. */ }
       function runamPublishUpdate(worker) {
         if (worker) runamWaitingWorker = worker;
         if (!runamWaitingWorker) {
