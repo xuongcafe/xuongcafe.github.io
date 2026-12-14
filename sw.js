@@ -1,4 +1,4 @@
-const CACHE_NAME = "pgh-static-runam-pwa-copy-print-header-v6-20261214";
+const CACHE_NAME = "pgh-static-runam-pwa-hide-update-qr-label-v7-20261214";
 const APP_ROOT_URL = new URL("./", self.location.href);
 const APP_ROOT_PATH = APP_ROOT_URL.pathname;
 const APP_INDEX_URL = new URL("index.html", APP_ROOT_URL).href;
@@ -8,7 +8,7 @@ const APP_SHELL = [
   "./",
   "./index.html",
   "./offline-storage.js",
-  "./app.js?v=runam-app-20261214-copy-print-header-v6",
+  "./app.js?v=runam-app-20261214-hide-update-qr-label-v7",
   "./history-migration-worker.js",
   "./setup.html",
   "./manifest.webmanifest",
@@ -169,4 +169,4 @@ self.addEventListener("message", event => {
     })());
   }
 });
-// Release metadata refresh: v2026.12.14.05
+// Release metadata refresh: v2026.12.14.06
