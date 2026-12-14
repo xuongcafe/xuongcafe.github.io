@@ -1,8 +1,15 @@
 {
   "app": "RUNAM PWA",
-  "current": "v2026.12.14.03",
+  "current": "v2026.12.14.04",
   "updatedAt": "2026-12-14",
   "releases": [
+    {
+      "version": "v2026.12.14.04",
+      "date": "14/12/2026",
+      "notes": [
+        "Hoàn tác thay đổi màu nền hàng tiêu đề sản phẩm khi in; khôi phục cơ chế chọn màu trước phiên bản v2026.12.14.03."
+      ]
+    },
     {
       "version": "v2026.12.14.03",
       "date": "14/12/2026",
