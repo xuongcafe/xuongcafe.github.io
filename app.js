@@ -21,8 +21,8 @@ const pghContrast=(a,b)=>{const x=pghLum(a),y=pghLum(b);return (Math.max(x,y)+0.
 const pghLift=(fg,bg,min)=>{let c=fg;for(let i=0;i<30&&pghContrast(c,bg)<min;i++)c=pghMix(c,[255,255,255],0.08);return c;};
 const pghDeepen=(fill,min)=>{let c=fill;for(let i=0;i<30&&pghContrast(c,[255,255,255])<min;i++)c=pghMix(c,[0,0,0],0.07);return c;};
 const pghIsDarkTheme=theme=>{const bg=pghHexRgb(theme&&theme.bg);return !!bg&&pghLum(bg)<=0.2;};
-/* Màu tiêu đề bảng sản phẩm khi in (giao diện in 1 và 2) luôn lấy từ "Màu tiêu đề" (theme.beige), không phụ thuộc chủ đề sáng hay tối. */
-const pghPrintHeadBg=theme=>{const v=theme&&theme.beige;return /^#[0-9a-f]{6}$/i.test(String(v||""))?v:"#FFFBEB";};
+/* Khôi phục cách chọn màu nền tiêu đề bảng sản phẩm khi in trước lần chỉnh ngày 14/12/2026. */
+const pghPrintHeadBg=theme=>{const v=pghIsDarkTheme(theme)?(theme&&theme.main):(theme&&theme.beige);return /^#[0-9a-f]{6}$/i.test(String(v||""))?v:"#FFFBEB";};
 const pghPrintHeadFg=bg=>{const c=pghHexRgb(bg)||[255,255,255];return (0.299*c[0]+0.587*c[1]+0.114*c[2])>160?"#111827":"#ffffff";};
 function pghDarkPalette(theme){
   if(!pghIsDarkTheme(theme))return null;
