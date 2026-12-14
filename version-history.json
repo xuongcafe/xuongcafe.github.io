@@ -1,8 +1,15 @@
 {
   "app": "RUNAM PWA",
-  "current": "v2026.12.14.04",
+  "current": "v2026.12.14.05",
   "updatedAt": "2026-12-14",
   "releases": [
+    {
+      "version": "v2026.12.14.05",
+      "date": "14/12/2026",
+      "notes": [
+        "Đồng bộ phần tiêu đề bảng sản phẩm khi in từ Online sang PWA: giao diện in 1 dùng Màu tiêu đề và giao diện in 2 dùng cùng cơ chế màu tiêu đề như Online."
+      ]
+    },
     {
       "version": "v2026.12.14.04",
       "date": "14/12/2026",
