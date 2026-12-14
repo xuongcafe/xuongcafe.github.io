@@ -1,8 +1,16 @@
 {
   "app": "RUNAM PWA",
-  "current": "v2026.12.15.08",
+  "current": "v2026.12.15.09",
   "updatedAt": "2026-12-15",
   "releases": [
+    {
+      "version": "v2026.12.15.09",
+      "date": "15/12/2026",
+      "notes": [
+        "Hiển thị tổng số thùng bên cạnh tổng số phiếu trong tiêu đề Lịch sử phiếu trên PWA.",
+        "Tổng số thùng được cộng từ các phiếu trong phạm vi lịch sử đang xem; phiếu không khai báo thùng được tính là 1 thùng."
+      ]
+    },
     {
       "version": "v2026.12.15.08",
       "date": "15/12/2026",
