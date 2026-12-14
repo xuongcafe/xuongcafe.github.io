@@ -1,8 +1,16 @@
 {
   "app": "RUNAM PWA",
-  "current": "v2026.12.14.01",
+  "current": "v2026.12.14.02",
   "updatedAt": "2026-12-14",
   "releases": [
+    {
+      "version": "v2026.12.14.02",
+      "date": "14/12/2026",
+      "notes": [
+        "Sao chép nút Tải lại từ repo online; cho phép tải lại ứng dụng trực tiếp mà không cần thoát PWA.",
+        "Nút tải lại dùng window.location.reload(), không xóa dữ liệu offline hoặc lịch sử phiếu."
+      ]
+    },
     {
       "version": "v2026.12.14.01",
       "date": "14/12/2026",
