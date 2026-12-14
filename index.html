@@ -25,7 +25,106 @@
     if (runamIsIOS) document.documentElement.classList.add("runam-ios");
     const desktopLocalMode = new URLSearchParams(location.search).get("local") === "1";
     if (!desktopLocalMode && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(registration => registration.update()).catch(() => {}));
+      let runamWaitingWorker = null;
+      function runamShowUpdateNotice() {
+        const show = () => {
+          if (!document.body || document.getElementById("runam-update-notice")) return;
+          const notice = document.createElement("div");
+          notice.id = "runam-update-notice";
+          notice.style.cssText = "position:fixed;z-index:100001;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);padding:13px 14px;border-radius:14px;background:#183b53;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.28);display:flex;align-items:center;gap:10px;font:600 13px/1.4 system-ui,sans-serif;";
+          const message = document.createElement("div");
+          message.textContent = "Có phiên bản RUNAM PWA mới. Chạm Cập nhật để xem và chuyển sang phiên bản mới.";
+          message.style.flex = "1";
+          const update = document.createElement("button");
+          update.type = "button";
+          update.textContent = "Cập nhật";
+          update.style.cssText = "flex:0 0 auto;padding:9px 11px;border:0;border-radius:9px;background:#fff;color:#183b53;font-weight:800;font-size:12px;";
+          update.addEventListener("click", () => { notice.remove(); window.dispatchEvent(new Event("runam-update-accepted")); });
+          const close = document.createElement("button");
+          close.type = "button";
+          close.textContent = "×";
+          close.setAttribute("aria-label", "Đóng thông báo cập nhật");
+          close.style.cssText = "flex:0 0 auto;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;";
+          close.addEventListener("click", () => notice.remove());
+          notice.append(message, update, close);
+          document.body.appendChild(notice);
+        };
+        if (document.body) show();
+        else document.addEventListener("DOMContentLoaded", show, { once: true });
+      }
+      function runamPublishUpdate(worker) {
+        if (worker) runamWaitingWorker = worker;
+        if (!runamWaitingWorker) {
+          runamWaitingWorker = {
+            postMessage: () => {
+              const controller = navigator.serviceWorker.controller;
+              if (controller) controller.postMessage({ type: "RUNAM_ACCEPT_ACTIVE_UPDATE" });
+              window.setTimeout(() => {
+                if (!window.__runamUpdateReloaded) {
+                  window.__runamUpdateReloaded = true;
+                  window.location.reload();
+                }
+              }, 1800);
+            }
+          };
+        }
+        window.__runamUpdateAvailable = true;
+        window.__runamWaitingWorker = runamWaitingWorker;
+        window.dispatchEvent(new CustomEvent("runam-update-ready", { detail: { worker: runamWaitingWorker } }));
+        runamShowUpdateNotice();
+      }
+      function runamNotifyUpdate(registration) {
+        if (!registration) return;
+        if (registration.waiting) {
+          runamPublishUpdate(registration.waiting);
+          return;
+        }
+        const controller = navigator.serviceWorker.controller;
+        if (controller) controller.postMessage({ type: "RUNAM_CHECK_UPDATE" });
+      }
+      navigator.serviceWorker.addEventListener("message", event => {
+        if (event.data && event.data.type === "RUNAM_UPDATE_AVAILABLE") runamPublishUpdate(null);
+        if (event.data && event.data.type === "RUNAM_UPDATE_ACCEPTED" && window.__runamUpdateAccepted && !window.__runamUpdateReloaded) {
+          window.__runamUpdateReloaded = true;
+          window.location.reload();
+        }
+      });
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (window.__runamUpdateAccepted && !window.__runamUpdateReloaded) {
+          window.__runamUpdateReloaded = true;
+          window.location.reload();
+        }
+      });
+      window.addEventListener("runam-update-accepted", () => {
+        if (!runamWaitingWorker) return;
+        window.__runamUpdateAccepted = true;
+        runamWaitingWorker.postMessage({ type: "RUNAM_SKIP_WAITING" });
+      });
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(registration => {
+          runamNotifyUpdate(registration);
+          registration.addEventListener("updatefound", () => {
+            const installing = registration.installing;
+            if (!installing) return;
+            installing.addEventListener("statechange", () => {
+              if (installing.state === "installed") runamNotifyUpdate(registration);
+            });
+          });
+          const checkForRunamUpdate = () => {
+            if (!navigator.onLine) return;
+            registration.update().then(() => runamNotifyUpdate(registration)).catch(() => {});
+          };
+          registration.update().then(() => runamNotifyUpdate(registration)).catch(() => {});
+          navigator.serviceWorker.ready.then(() => runamNotifyUpdate(registration)).catch(() => {});
+          navigator.serviceWorker.addEventListener("controllerchange", () => runamNotifyUpdate(registration));
+          window.addEventListener("focus", checkForRunamUpdate);
+          window.addEventListener("online", checkForRunamUpdate);
+          document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible") checkForRunamUpdate();
+          });
+          window.setInterval(checkForRunamUpdate, 30000);
+        }).catch(() => {});
+      });
     }
   </script>
   <style>
@@ -375,6 +474,6 @@ html.runam-standalone .customer-quick-list > button {
 
   <script src="./vendor/html2pdf.bundle-0.10.1.min.js"></script>
   <script src="./vendor/xlsx.full.min.js"></script>
-<script src="./app.js?v=runam-app-20261126-gw-input"></script>
+<script src="./app.js?v=runam-app-20261214-theme-version-v1"></script>
 </body>
 </html>
