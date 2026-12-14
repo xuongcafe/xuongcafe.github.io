@@ -1,8 +1,16 @@
 {
   "app": "RUNAM PWA",
-  "current": "v2026.12.14.02",
+  "current": "v2026.12.14.03",
   "updatedAt": "2026-12-14",
   "releases": [
+    {
+      "version": "v2026.12.14.03",
+      "date": "14/12/2026",
+      "notes": [
+        "Sửa màu nền hàng tiêu đề sản phẩm khi in giao diện 1 và 2: luôn lấy từ cài đặt Màu tiêu đề, áp dụng cho cả chủ đề sáng và tối.",
+        "Không còn chuyển sang Màu viền / màu nhấn khi dùng chủ đề tối."
+      ]
+    },
     {
       "version": "v2026.12.14.02",
       "date": "14/12/2026",
