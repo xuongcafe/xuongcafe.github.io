@@ -1,8 +1,16 @@
 {
   "app": "RUNAM PWA",
-  "current": "v2026.12.14.05",
+  "current": "v2026.12.14.06",
   "updatedAt": "2026-12-14",
   "releases": [
+    {
+      "version": "v2026.12.14.06",
+      "date": "14/12/2026",
+      "notes": [
+        "Tắt khung thông báo cập nhật nổi; vẫn giữ khả năng cập nhật trong mục phiên bản.",
+        "Ẩn chữ QR ONLINE / QR OFFLINE cạnh số phiếu trong danh sách lịch sử; không thay đổi nội dung mã QR."
+      ]
+    },
     {
       "version": "v2026.12.14.05",
       "date": "14/12/2026",
