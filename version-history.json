@@ -1,0 +1,16 @@
+{
+  "app": "RUNAM PWA",
+  "current": "v2026.12.14.01",
+  "updatedAt": "2026-12-14",
+  "releases": [
+    {
+      "version": "v2026.12.14.01",
+      "date": "14/12/2026",
+      "notes": [
+        "Sao chép hệ thống THEME từ repo online: 8 chủ đề màu, tùy chỉnh riêng từng chủ đề, khôi phục mặc định, Studio/Cổ điển và giao diện tối.",
+        "Bổ sung điều chỉnh tỷ lệ giao diện, cỡ logo và mã QR khi in, độ đậm chữ, font và cỡ chữ từng tiêu đề.",
+        "Thêm lịch sử phiên bản và cập nhật có xác nhận; giữ bản offline đang dùng cho đến khi người dùng chọn Cập nhật."
+      ]
+    }
+  ]
+}
