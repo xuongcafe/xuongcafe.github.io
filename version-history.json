@@ -1,8 +1,17 @@
 {
   "app": "RUNAM PWA",
-  "current": "v2026.12.15.09",
+  "current": "v2026.12.15.10",
   "updatedAt": "2026-12-15",
   "releases": [
+    {
+      "version": "v2026.12.15.10",
+      "date": "15/12/2026",
+      "notes": [
+        "Sắp xếp phiếu in theo tổng số thùng tăng dần: phiếu ít thùng in trước phiếu nhiều thùng.",
+        "Trong từng phiếu, giữ nguyên thứ tự thùng từ nhỏ đến lớn.",
+        "Áp dụng cho cả hai giao diện in; không thay đổi dữ liệu phiếu hoặc cơ chế in."
+      ]
+    },
     {
       "version": "v2026.12.15.09",
       "date": "15/12/2026",
