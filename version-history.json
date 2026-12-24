@@ -1,8 +1,17 @@
 {
   "app": "RUNAM PWA",
-  "current": "v2026.12.24.11",
+  "current": "v2026.12.24.12",
   "updatedAt": "2026-12-24",
   "releases": [
+    {
+      "version": "v2026.12.24.12",
+      "date": "24/12/2026",
+      "notes": [
+        "Đưa đúng file app(20261224-025300).js người dùng vừa gửi lên PWA offline xuongcafe.github.io.",
+        "Giữ nguyên nội dung và các chức năng trong file nguồn; chỉ cập nhật mã phiên bản PWA.",
+        "Đổi URL cache app.js và tên cache Service Worker để thiết bị nhận đúng bản mới."
+      ]
+    },
     {
       "version": "v2026.12.24.11",
       "date": "24/12/2026",
