@@ -1,8 +1,18 @@
 {
   "app": "RUNAM PWA",
-  "current": "v2026.12.15.10",
-  "updatedAt": "2026-12-15",
+  "current": "v2026.12.24.11",
+  "updatedAt": "2026-12-24",
   "releases": [
+    {
+      "version": "v2026.12.24.11",
+      "date": "24/12/2026",
+      "notes": [
+        "Đồng bộ các sửa đổi màu phù hợp từ bản ngày 23/12: tách màu hàng tổng khỏi bảng màu nền chung ở chủ đề tối; xử lý thứ tự áp dụng màu nền phụ và màu tiêu đề để tránh ghi đè màu nút.",
+        "Tự điều chỉnh tương phản chữ trên trang chính theo nền; không áp dụng lên nút, ô nhập hoặc phiếu/in.",
+        "Chuẩn hóa bề mặt trắng của phiếu xem, xem trước và in/PDF thành #FFFFFF; giữ ép màu chính xác khi in.",
+        "Giữ nguyên dữ liệu phiếu, QR, IndexedDB, cơ chế offline và đồng bộ."
+      ]
+    },
     {
       "version": "v2026.12.15.10",
       "date": "15/12/2026",
