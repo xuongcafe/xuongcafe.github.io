@@ -1,4 +1,4 @@
-const CACHE_NAME = "pgh-static-runam-pwa-theme-print-v11-20261224";
+const CACHE_NAME = "pgh-static-runam-pwa-theme-print-v12-20261224";
 const APP_ROOT_URL = new URL("./", self.location.href);
 const APP_ROOT_PATH = APP_ROOT_URL.pathname;
 const APP_INDEX_URL = new URL("index.html", APP_ROOT_URL).href;
@@ -8,7 +8,7 @@ const APP_SHELL = [
   "./",
   "./index.html",
   "./offline-storage.js",
-  "./app.js?v=runam-app-20261224-pwa-theme-print-v11",
+  "./app.js?v=runam-app-20261224-pwa-theme-print-v12",
   "./history-migration-worker.js",
   "./setup.html",
   "./manifest.webmanifest",
