@@ -83,6 +83,13 @@ self.addEventListener("activate", event => {
       await setActiveCacheName(approved);
     }
     await self.clients.claim();
+    // Notify already-open PWA clients that a staged release is available.
+    if (approved !== CACHE_NAME) {
+      const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const client of clients) {
+        client.postMessage({ type: "RUNAM_UPDATE_AVAILABLE", version: CACHE_NAME });
+      }
+    }
   })());
 });
 
@@ -155,7 +162,7 @@ self.addEventListener("message", event => {
   if (type === "RUNAM_CHECK_UPDATE") {
     event.waitUntil((async () => {
       const approved = await getActiveCacheName();
-      if (approved && approved !== CACHE_NAME && event.source) {
+      if (approved !== CACHE_NAME && event.source) {
         event.source.postMessage({ type: "RUNAM_UPDATE_AVAILABLE", version: CACHE_NAME });
       }
     })());
